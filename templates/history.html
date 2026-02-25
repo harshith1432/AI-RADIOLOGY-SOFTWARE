@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis History - AI Radiology</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="navbar">
+        <h1>🏥 AI Radiology Diagnostics</h1>
+        <div class="nav-links">
+            <a href="/">Upload</a>
+            <a href="/history">History</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>Radiology Analysis History</h2>
+            <p>Recent diagnostic records from the AI system.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Scan Name</th>
+                        <th>Diagnosis</th>
+                        <th>Confidence</th>
+                        <th>AI Observation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for result in results %}
+                    <tr>
+                        <td style="white-space: nowrap;">{{ result.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ result.image_name }}</td>
+                        <td>
+                            <span
+                                class="badge {{ 'badge-pneumonia' if result.prediction == 'Pneumonia' else 'badge-normal' }}">
+                                {{ result.prediction }}
+                            </span>
+                        </td>
+                        <td>{{ result.confidence|round(1) }}%</td>
+                        <td style="font-size: 0.9rem; color: #555;">
+                            {{ result.observation_text[:120] }}{{ '...' if (result.observation_text and
+                            result.observation_text|length > 120) else '' }}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" style="text-align: center;">No diagnostic history found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Radiology - Diagnosis Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <h1>🏥 AI Radiology Diagnostics</h1>
+        <div class="nav-links">
+            <a href="/">Upload</a>
+            <a href="/history">History</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>Radiology Image Upload</h2>
+            <p>Upload a Chest X-ray, MRI, or CT scan for AI-assisted abnormality detection.</p>
+            
+            <form action="/upload" method="POST" enctype="multipart/form-data">
+                <div class="upload-area">
+                    <input type="file" name="file" id="file" required>
+                    <p>Supported formats: PNG, JPG, JPEG</p>
+                </div>
+                <button type="submit" class="btn btn-primary">Analyze Image</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Usage Instructions</h3>
+            <ul>
+                <li>Ensure the image is clear and centered.</li>
+                <li>The AI will predict "Normal" or "Pneumonia".</li>
+                <li>A Grad-CAM heatmap will highlight areas of concern.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

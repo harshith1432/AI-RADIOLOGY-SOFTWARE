@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+static/uploads/*
+static/heatmaps/*
+!static/uploads/.gitkeep
+!static/heatmaps/.gitkeep
+model.h5
+.gemini/
+.agent/
+brain/
+*.log

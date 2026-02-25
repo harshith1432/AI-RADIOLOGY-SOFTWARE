@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result - AI Radiology</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="navbar">
+        <h1>🏥 AI Radiology Diagnostics</h1>
+        <div class="nav-links">
+            <a href="/">Upload</a>
+            <a href="/history">History</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2 style="margin-top: 0; color: var(--primary-color);">Diagnostic Analysis Results</h2>
+            <p style="color: #666; margin-bottom: 2rem;">Detailed visualization and AI-generated observations for the
+                uploaded radiology scan.</p>
+
+            <div class="result-grid">
+                <div>
+                    <h4 style="margin-bottom: 1rem;">Original Scan</h4>
+                    <div class="img-preview-container">
+                        <img src="{{ url_for('static', filename=original_img) }}" class="img-preview"
+                            alt="Original Radiology Scan">
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1rem;">AI Diagnostic Heatmap</h4>
+                    {% if heatmap_img %}
+                    <div class="img-preview-container">
+                        <img src="{{ url_for('static', filename=heatmap_img) }}" class="img-preview"
+                            alt="AI Heatmap Overlay">
+                    </div>
+                    {% else %}
+                    <div class="upload-area" style="padding: 2rem;">
+                        <p style="color: #666; font-style: italic; margin: 0;">Visualization unavailable for this
+                            specific analysis.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card"
+                style="margin-top: 3rem; background: rgba(255,255,255,0.5); padding: 2rem; border-radius: 12px; box-shadow: none;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+                    <h3 style="margin: 0;">AI Observation Insight</h3>
+                    <div>
+                        <span class="badge {{ 'badge-pneumonia' if prediction == 'Pneumonia' else 'badge-normal' }}"
+                            style="font-size: 1rem; padding: 0.6rem 1.2rem;">
+                            {{ prediction }} Detected
+                        </span>
+                        <span style="margin-left: 1rem; font-weight: 600; color: var(--primary-color);">
+                            {{ confidence }}% Confidence
+                        </span>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <p style="margin: 0;"><strong>Finding summary:</strong> {{ observation }}</p>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <h4
+                        style="color: var(--primary-color); border-bottom: 2px solid #eee; padding-bottom: 0.5rem; margin-bottom: 1rem;">
+                        <i class="fas fa-search"></i> Web Reference Search (Google Dorking)
+                    </h4>
+                    <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">
+                        The system has performed an automated search for clinical references related to <strong>{{
+                            prediction }}</strong> findings.
+                    </p>
+                    <ul style="list-style-type: none; padding: 0;">
+                        {% for ref in references %}
+                        <li style="margin-bottom: 0.8rem;">
+                            <a href="{{ ref.url }}" target="_blank"
+                                style="color: var(--secondary-color); text-decoration: none; font-weight: 500; display: flex; align-items: center;">
+                                <span style="margin-right: 8px;">📄</span> {{ ref.title }}
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div
+                    style="margin-top: 1.5rem; font-size: 0.85rem; color: #888; background: #fdfdfd; padding: 1rem; border-radius: 6px;">
+                    <p style="margin: 0;"><strong>Medical Context Search Query (Dorking Technique):</strong><br>
+                        <code style="background: #eee; padding: 2px 5px; border-radius: 4px; font-size: 0.8rem;">
+                        site:radiopaedia.org "chest x-ray" "{{ prediction }}" {{ "inurl:findings" if prediction == "Pneumonia" else "" }}
+                    </code>
+                    </p>
+                </div>
+
+                <div style="margin-top: 1.5rem; font-size: 0.9rem; color: #777;">
+                    <p><em>*Note: This AI-generated insight is an assistant tool. All findings must be clinically
+                            correlated by a qualified healthcare professional.</em></p>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; text-align: center;">
+                <a href="/" class="btn btn-primary">Start New Analysis</a>
+                <a href="/history" class="btn"
+                    style="background: white; border: 1px solid #ddd; margin-left: 1rem; color: #444;">View History</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
