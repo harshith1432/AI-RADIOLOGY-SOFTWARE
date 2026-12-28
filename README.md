@@ -1,5 +1,7 @@
 # 🏥 AI Radiology Diagnostics System
 
+[![CI](https://github.com/harshith1432/AI-RADIOLOGY-SOFTWARE/actions/workflows/ci.yml/badge.svg)](https://github.com/harshith1432/AI-RADIOLOGY-SOFTWARE/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
+
 A state-of-the-art medical image analysis platform designed to assist radiologists and healthcare professionals in detecting abnormalities (specifically Pneumonia) in chest X-ray scans. The system combines deep learning with advanced visualization and real-time medical reference search.
 
 ![Modern UI Dashboard](static/uploads/demo_ui.png) <!-- Note: This is a placeholder for the beautiful UI I built -->
